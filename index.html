@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SolMarket — morning-market probabilities, demo only</title>
+<meta name="description" content="SolMarket: phone-first, read-only morning-market prediction board, built on Solana. Demo data; no trading.">
+<style>
+:root { color-scheme: dark; --bg:#0b1410; --card:#122019; --line:#244133; --text:#eaf6ee; --mut:#9fc7ad; --yes:#2fbf71; --no:#f2604c; --warn:#ffb020; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+header, main, footer { max-width: 860px; margin: 0 auto; padding: 16px; }
+header { padding-top: 28px; }
+h1 { font-size: 1.6rem; margin: 0 0 6px; }
+.sub { color: var(--mut); margin: 0 0 16px; }
+.pills { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.pill { border:1px solid var(--line); border-radius:999px; padding:5px 10px; font-size:.82rem; color:var(--mut); }
+.pill.demo { border-color: var(--warn); color: var(--warn); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin:12px 0; }
+table { width:100%; border-collapse: collapse; font-size:.92rem; }
+th, td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+th { color:var(--mut); font-weight:600; font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; }
+.badge { display:inline-block; border-radius:999px; padding:3px 9px; font-size:.8rem; border:1px solid var(--line); }
+.badge.long { color:var(--yes); border-color:var(--yes); }
+.badge.short { color:var(--no); border-color:var(--no); }
+.badge.flat { color:var(--mut); }
+.bar { height:8px; background:#1b3024; border-radius:999px; overflow:hidden; min-width:72px; }
+.bar > span { display:block; height:100%; background:var(--yes); }
+.small { color:var(--mut); font-size:.92rem; }
+.refresh { width:100%; padding:12px; border-radius:12px; border:1px solid var(--line); background:#17301f; color:var(--text); font-weight:600; }
+.foot { color:var(--mut); font-size:.88rem; }
+code { background:#0d1a13; padding:1px 5px; border-radius:6px; }
+.q { font-weight:600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SolMarket</h1>
+  <p class="sub">Built on Solana — prediction markets that never close. Morning-market Yes/No board — fish, rain, crowds. Transparent demo probabilities. No wallet. No bets.</p>
+  <div class="pills">
+    <span class="pill demo" id="modePill">DEMO DATA</span>
+    <span class="pill">Terengganu markets · built on Solana</span>
+    <span class="pill">Updated: <span id="updated">—</span></span>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <button class="refresh" id="refresh">⟳ Refresh board</button>
+    <table aria-label="SolMarket predictions">
+      <thead><tr><th>Question</th><th>Yes</th><th>Lean</th><th>Confidence</th><th>Why (demo)</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="small">Probabilities are illustrative demo numbers from weighted inputs — not real forecasts, not betting tips. No money moves here.</p>
+  </section>
+  <section class="card">
+    <h2>How the % works</h2>
+    <p class="small">Yes % = logistic(base rate + 1.2×trend + 0.8×weather + 0.6×day + 0.5×crowd). Capped 5–95% so one crazy input can’t pin it to 0 or 100. Confidence comes from sample size (Low &lt;20, Medium 20–49, High 50+). Lean YES ≥65%, Lean NO ≤35%, otherwise “Too close to call.” Full math in <code>scoring.js</code>, checked by <code>scoring.test.js</code>.</p>
+  </section>
+  <section class="card">
+    <h2>How to use on phone</h2>
+    <p class="small">1. Pin this page. 2. Tap Refresh. 3. Read the Lean first, then Confidence — Low means “don’t trust it yet.” 4. Never treat a demo % as a reason to bet. These questions are for learning how prediction markets read.</p>
+  </section>
+</main>
+<footer>
+  <p class="foot"><strong>Disclaimer:</strong> Demo prototype. Illustrative probabilities only. Does not place orders, does not connect wallets, is not financial advice. Small markets can mislead — verify with real sources.</p>
+  <p class="foot">Prototype for Solana Foundation Perps and Prediction Markets hackathon (Dec 1–5, 2026). Scoring in <code>scoring.js</code>; tests in <code>scoring.test.js</code>. SolMarket is an independent project, built on Solana.</p>
+</footer>
+<script src="scoring.js"></script>
+<script>
+(function(){
+  const rowsEl = document.getElementById('rows');
+  const updEl = document.getElementById('updated');
+  function paint(){
+    rowsEl.innerHTML = '';
+    DEMO_MARKETS.forEach(m=>{
+      const s = scoreMarket(m);
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td><span class="q">'+s.question+'</span></td>' +
+        '<td><div class="bar"><span style="width:'+s.pYes+'%"></span></div><span class="small">Yes '+s.pYes+'% · No '+s.pNo+'%</span></td>' +
+        '<td><span class="badge '+s.tone+'">'+s.lean+'</span></td>' +
+        '<td>'+s.confidence+'</td>' +
+        '<td class="small">'+s.why+'</td>';
+      rowsEl.appendChild(tr);
+    });
+    updEl.textContent = new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  }
+  document.getElementById('refresh').addEventListener('click', paint);
+  paint(); // demo data is the product for the hackathon demo — labeled DEMO above
+})();
+</script>
+</body>
+</html>
