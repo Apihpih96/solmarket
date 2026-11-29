@@ -35,4 +35,39 @@ assert(html.toLowerCase().includes('demo'), 'demo label missing');
 assert(!html.toLowerCase().includes('funding'), 'perps leftover: funding');
 assert(!html.toLowerCase().includes('open interest'), 'perps leftover: open interest');
 
-console.log(`OK: ${DEMO_MARKETS.length} markets, neutral=${neutral}%, trend low=${low}% high=${high}%`);
+// 6. Malformed inputs never NaN / out-of-range / throw
+const malformed = [
+  null, undefined, {}, 'oops', 42,
+  { id: 'x', question: 'q', baseRate: NaN, factors: {}, why: 'w' },
+  { id: 'x', question: 'q', baseRate: Infinity, factors: { trendPct: 'oops', weather: NaN, day: Infinity, crowd: -Infinity, sampleSize: 'lots' }, why: 'w' },
+  { id: 'x', question: 'q', baseRate: 0.5, why: 'w' },
+  { id: 'x', question: '<script>alert(1)</script>', baseRate: 0.5, factors: {}, why: '<img onerror=alert(1)>' },
+  { id: 'x', question: 'q', baseRate: '0.7', factors: { trendPct: '3', sampleSize: '30' }, why: 'w' },
+];
+for (const bad of malformed) {
+  const p = computeYes(bad);
+  assert(Number.isFinite(p) && p >= 5 && p <= 95, `malformed pYes not finite in range: ${p} for ${JSON.stringify(bad)}`);
+  const s = scoreMarket(bad);
+  assert(Number.isFinite(s.pYes) && Number.isFinite(s.pNo), 'malformed score not finite');
+  assert.strictEqual(s.pYes + s.pNo, 100, 'pYes+pNo must be 100 for malformed');
+  assert(['Low', 'Medium', 'High'].includes(s.confidence), `bad confidence ${s.confidence}`);
+  assert(['Lean YES', 'Lean NO', 'Too close to call'].includes(s.lean), `bad lean ${s.lean}`);
+}
+const xssScore = scoreMarket({ id: 'x', question: '<script>alert(1)</script>', baseRate: 0.5, factors: {}, why: 'w' });
+assert.strictEqual(xssScore.question, '<script>alert(1)</script>', 'question preserved as plain string (HTML must render via textContent)');
+
+// 7. Fuzz: extremes stay finite 5..95
+const fuzzBases = [0, 0.05, 0.5, 0.95, 1, 2, -5, NaN, Infinity, -Infinity, '0.7', 'oops', undefined, null];
+const fuzzTrends = [-20, -10, 0, 10, 20, NaN, Infinity, 'oops', undefined];
+for (const b of fuzzBases) {
+  for (const t of fuzzTrends) {
+    const p = computeYes({ id: 'f', question: 'q', baseRate: b, factors: { trendPct: t, weather: 5, day: -5, crowd: 'oops', sampleSize: NaN }, why: '' });
+    assert(Number.isFinite(p) && p >= 5 && p <= 95, `fuzz failed base=${b} trend=${t} -> ${p}`);
+  }
+}
+
+// 8. XSS: index must render via textContent, never via row innerHTML
+assert(html.includes('textContent'), 'index.html must use textContent for safe rendering');
+assert(!html.includes('tr.innerHTML'), 'index.html must not use tr.innerHTML (XSS)');
+
+console.log(`OK: ${DEMO_MARKETS.length} markets, neutral=${neutral}%, trend low=${low}% high=${high}% (hardened Malformed+fuzz+XSS green)`);
