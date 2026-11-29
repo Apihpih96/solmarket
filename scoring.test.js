@@ -70,4 +70,8 @@ for (const b of fuzzBases) {
 assert(html.includes('textContent'), 'index.html must use textContent for safe rendering');
 assert(!html.includes('tr.innerHTML'), 'index.html must not use tr.innerHTML (XSS)');
 
+// 9. Live UI wiring: market count tracks the data, Breakdown clamps like scoring.js
+assert(html.includes('DEMO_MARKETS.length'), 'statMarkets must track DEMO_MARKETS.length');
+assert(html.includes('Math.min(hi, Math.max(lo,'), 'factorRows must clamp like scoring.js so Breakdown matches the %');
+
 console.log(`OK: ${DEMO_MARKETS.length} markets, neutral=${neutral}%, trend low=${low}% high=${high}% (hardened Malformed+fuzz+XSS green)`);

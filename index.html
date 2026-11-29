@@ -23,8 +23,8 @@ header, main, footer { max-width: 960px; margin: 0 auto; padding: 16px; }
 .stat b { display:block; font-size:1.15rem; color:var(--cyan); }
 .stat span { font-size:.76rem; color:var(--mut); text-transform:uppercase; letter-spacing:.05em; }
 .ticker { overflow:hidden; border:1px solid var(--line); border-radius:999px; background:rgba(0,0,0,.25); padding:7px 0; margin:14px auto; max-width:820px; }
-.ticker-track { display:inline-flex; gap:28px; white-space:nowrap; animation: tick 28s linear infinite; will-change: transform; }
-.ticker-track span { font-size:.85rem; color:var(--mut); }
+.ticker-track { display:inline-flex; white-space:nowrap; animation: tick 28s linear infinite; will-change: transform; }
+.ticker-track span { font-size:.85rem; color:var(--mut); padding-right:28px; }
 .ticker-track b { color:var(--text); }
 @keyframes tick { from { transform: translateX(0);} to { transform: translateX(-50%);} }
 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } html { scroll-behavior:auto; } }
@@ -103,7 +103,7 @@ input[type=range] { width:100%; accent-color:var(--cyan); min-height:32px; }
     </div>
     <div class="lab-out" style="margin-top:14px">
       <div class="big"><small>Live Yes</small><span id="labYes">50%</span></div>
-      <div class="bar" style="flex:1"><span id="labBar" style="width:50%"></span></div>
+      <div class="bar" style="flex:1" aria-hidden="true"><span id="labBar" style="width:50%"></span></div>
       <span class="badge flat" id="labLean">Too close to call</span>
       <button class="refresh" id="labReset" style="width:auto;padding:9px 14px" aria-label="Reset lab">Reset</button>
     </div>
@@ -139,11 +139,12 @@ input[type=range] { width:100%; accent-color:var(--cyan); min-height:32px; }
   function factorRows(m){
     var f = (m && m.factors && typeof m.factors === 'object') ? m.factors : {};
     function num(v, d){ var n = Number(v); return Number.isFinite(n) ? n : d; }
-    var base = num(m && m.baseRate, 0.5);
-    var trend = num(f.trendPct, 0) / 10;
-    var weather = num(f.weather, 0);
-    var day = num(f.day, 0);
-    var crowd = num(f.crowd, 0);
+    function cl(v, lo, hi){ return Math.min(hi, Math.max(lo, v)); }
+    var base = cl(num(m && m.baseRate, 0.5), 0.05, 0.95);
+    var trend = cl(num(f.trendPct, 0), -10, 10) / 10;
+    var weather = cl(num(f.weather, 0), -1, 1);
+    var day = cl(num(f.day, 0), -1, 1);
+    var crowd = cl(num(f.crowd, 0), -1, 1);
     return [
       ['Base rate', (base*100).toFixed(0) + '%'],
       ['Trend ×1.2', (1.2*trend).toFixed(2)],
@@ -174,7 +175,7 @@ input[type=range] { width:100%; accent-color:var(--cyan); min-height:32px; }
       big.appendChild(el('small',null,'Yes'));
       head.appendChild(big);
       card.appendChild(head);
-      var bar = el('div','bar'); var fill = el('span'); fill.style.width = pYes + '%'; bar.appendChild(fill); card.appendChild(bar);
+      var bar = el('div','bar'); bar.setAttribute('aria-hidden','true'); var fill = el('span'); fill.style.width = pYes + '%'; bar.appendChild(fill); card.appendChild(bar);
       var meta = el('p','small', 'No ' + (100-pYes) + '% · ' + s.confidence + ' confidence');
       card.appendChild(meta);
       var badge = el('span','badge ' + s.tone, s.lean); card.appendChild(badge);
@@ -191,6 +192,8 @@ input[type=range] { width:100%; accent-color:var(--cyan); min-height:32px; }
       rowsEl.appendChild(card);
       animateNum(bigNum, pYes);
     });
+    var statEl = document.getElementById('statMarkets');
+    if(statEl) statEl.textContent = String(DEMO_MARKETS.length);
     if(updEl) updEl.textContent = new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
   }
   var btn = document.getElementById('refresh');
@@ -202,7 +205,7 @@ input[type=range] { width:100%; accent-color:var(--cyan); min-height:32px; }
   var outs = { base: document.getElementById('outBase'), trend: document.getElementById('outTrend'), weather: document.getElementById('outWeather'), day: document.getElementById('outDay'), crowd: document.getElementById('outCrowd') };
   var labYes = document.getElementById('labYes'), labBar = document.getElementById('labBar'), labLean = document.getElementById('labLean');
   function labUpdate(){
-    if(!lab.base || typeof computeYes !== 'function') return;
+    if(!lab.base || !lab.trend || !lab.weather || !lab.day || !lab.crowd || !outs.base || !outs.trend || !outs.weather || !outs.day || !outs.crowd || typeof computeYes !== 'function') return;
     outs.base.textContent = lab.base.value + '%';
     outs.trend.textContent = lab.trend.value;
     outs.weather.textContent = Number(lab.weather.value).toFixed(1);
@@ -216,7 +219,7 @@ input[type=range] { width:100%; accent-color:var(--cyan); min-height:32px; }
   }
   Object.keys(lab).forEach(function(k){ if(lab[k]) lab[k].addEventListener('input', labUpdate); });
   var reset = document.getElementById('labReset');
-  if(reset) reset.addEventListener('click', function(){ lab.base.value=50; lab.trend.value=0; lab.weather.value=0; lab.day.value=0; lab.crowd.value=0; labUpdate(); });
+  if(reset && lab.base && lab.trend && lab.weather && lab.day && lab.crowd) reset.addEventListener('click', function(){ lab.base.value=50; lab.trend.value=0; lab.weather.value=0; lab.day.value=0; lab.crowd.value=0; labUpdate(); });
   labUpdate();
 })();
 </script>

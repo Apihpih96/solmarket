@@ -8,10 +8,11 @@ Built by Apih from Terengganu on an Android phone. Demo data only. No wallet. No
 
 ## Features
 
-- Six demo markets (fish price, rain, crowd, eggs, weekend crowd, fuel)
-- Yes % + Lean (YES / NO / Too close to call) + Confidence (Low/Medium/High)
+- Six demo markets (fish price, rain, crowd, eggs, weekend crowd, fuel) as cards with animated Yes %, Lean badge, Confidence (Low/Medium/High) and an openable Breakdown of each factor
+- Ticker marquee of market trends (pauses on hover, respects reduced-motion)
+- % Lab: drag sliders for base/trend/weather/day/crowd and watch Yes % recompute live from the same `scoring.js`, with Reset to 50%
 - Transparent scoring — every % can be recomputed by hand from the weights
-- Mobile layout, one Refresh button, works offline from two static files
+- Mobile layout, Refresh button, works offline from two static files
 - DEMO DATA badge everywhere; footer disclaimer
 
 ## How scoring works
@@ -57,10 +58,10 @@ Solana Foundation Perps and Prediction Markets (Dec 1–5, 2026), prediction-mar
 
 Full pm-AMM integration is future work; this prototype proves the board and the math first.
 
-## Demo video script (<90s, phone-recordable)
+## Demo video script (<90s) — recorded demo v2 in chat (65s, AI voiceover + captions, solmarket-demo-v2.mp4)
 
 1. (0–10s) “I’m Apih from Terengganu. I build on my phone. This is SolMarket — built on Solana.” Show board.
 2. (10–30s) Tap Refresh. “Six questions: fish, rain, crowd. Each shows Yes %, a lean, and confidence.”
-3. (30–55s) Open “How the % works.” “The math is one line: base + trend + weather + day + crowd. You can check it by hand. Capped 5–95.”
+3. (30–55s) Open a card’s Breakdown and the % Lab. Drag sliders, hit Reset. “The math is one line: base + trend + weather + day + crowd. You can check it by hand. Capped 5–95.”
 4. (55–75s) Point at DEMO badge. “Everything here is demo data. No wallet, no bets. It’s for learning how markets read.”
 5. (75–90s) “For Solana: AMMs always quote, so thin questions like rain can still trade. Next step is a pm-AMM testnet market. Thanks.”
