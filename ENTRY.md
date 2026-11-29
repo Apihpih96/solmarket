@@ -35,5 +35,4 @@ index.html, scoring.js, scoring.test.js, README.md, ENTRY.md, screenshot-mobile-
 - No resolution oracle, no payout, no order book, no pm-AMM integration yet. Learning tool, not a betting market.
 
 ## Still needed from Apih
-1. Register on hackathons.solana.com when it opens Dec 1 (wallet or Google).
-2. Final go before submitting (deadline Dec 5, 21:00 UTC = Dec 6, 05:00 MYT).
+1. Final go before submitting (registered as @apihpih96; deadline Dec 5, 21:00 UTC = Dec 6, 05:00 MYT).

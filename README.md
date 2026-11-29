@@ -62,7 +62,7 @@ Solana Foundation Perps and Prediction Markets (Dec 1–5, 2026), prediction-mar
 
 Full pm-AMM integration is future work; this prototype proves the board and the math first.
 
-## Demo video script (<90s) — recorded demo v2 in chat (65s, AI voiceover + captions, solmarket-demo-v2.mp4)
+## Demo video script (<90s) — recorded demo v2 (65s, AI voiceover + captions, solmarket-demo-v2.mp4) — watch: https://youtu.be/7m1h9PeNKWM (Unlisted)
 
 1. (0–10s) “I’m Apih from Terengganu. I build on my phone. This is SolMarket — built on Solana.” Show board.
 2. (10–30s) Tap Refresh. “Six questions: fish, rain, crowd. Each shows Yes %, a lean, and confidence.”

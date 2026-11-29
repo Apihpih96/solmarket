@@ -74,4 +74,8 @@ assert(!html.includes('tr.innerHTML'), 'index.html must not use tr.innerHTML (XS
 assert(html.includes('DEMO_MARKETS.length'), 'statMarkets must track DEMO_MARKETS.length');
 assert(html.includes('Math.min(hi, Math.max(lo,'), 'factorRows must clamp like scoring.js so Breakdown matches the %');
 
+// 10. Stat counter must follow the board: set to 0 on empty/unavailable, not stuck at 6
+assert(html.includes("statEmpty") && html.includes("statOff"), 'statMarkets must reset to 0 on empty/unavailable boards');
+assert((html.match(/statMarkets/g) || []).length >= 4, 'statMarkets must be set in success + empty + offline paths');
+
 console.log(`OK: ${DEMO_MARKETS.length} markets, neutral=${neutral}%, trend low=${low}% high=${high}% (hardened Malformed+fuzz+XSS green)`);
