@@ -7,7 +7,7 @@ Submit on: https://hackathons.solana.com/hackathons/perps-and-prediction-markets
 - Team: Solo — Apih (builder, Terengganu, Malaysia). Built on Android phone.
 - Track: Main track ($100K). Predictor pm-AMM bounty: NOT entered — this is a read-only prototype; pm-AMM integration is stated future work, not claimed.
 - GitHub repo (public): https://github.com/Apihpih96/solmarket
-- Live demo: https://apihpih96.github.io/solmarket/ (GitHub Pages, main/(root), commit ee5ea32)
+- Live demo: https://apihpih96.github.io/solmarket/ (GitHub Pages, main/(root))
 - Demo video: https://youtu.be/7m1h9PeNKWM (Unlisted, 1:05, 65s PC recording with AI voiceover + captions; solmarket-demo-v2.mp4 also in chat). Covers hero, ticker, 6 cards, Breakdown, % Lab + Reset, DEMO footer, pm-AMM close.
 - Screenshots: screenshot-mobile-390.png, screenshot-desktop-1280.png (in repo + linked in README)
 
@@ -36,5 +36,4 @@ index.html, scoring.js, scoring.test.js, README.md, ENTRY.md, screenshot-mobile-
 
 ## Still needed from Apih
 1. Register on hackathons.solana.com when it opens Dec 1 (wallet or Google).
-2. Upload demo video (65s v2) to YouTube as Unlisted and share the link, or approve me uploading it.
-3. Final go before submitting (deadline Dec 5, 21:00 UTC = Dec 6, 05:00 MYT).
+2. Final go before submitting (deadline Dec 5, 21:00 UTC = Dec 6, 05:00 MYT).
