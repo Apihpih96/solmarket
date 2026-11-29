@@ -26,6 +26,10 @@ Yes % = logistic(base rate + 1.2×trend + 0.8×weather + 0.6×day + 0.5×crowd),
 
 Lean YES ≥65%, Lean NO ≤35%, else “Too close to call.” Logic lives in `scoring.js`; tests in `scoring.test.js`.
 
+## Screenshots
+
+Board on phone (390px) and desktop (1280px) — see [screenshot-mobile-390.png](screenshot-mobile-390.png) and [screenshot-desktop-1280.png](screenshot-desktop-1280.png) in this repo. Live: https://apihpih96.github.io/solmarket/
+
 ## How to run locally
 
 No build step, no dependencies.

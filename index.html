@@ -27,7 +27,7 @@ header, main, footer { max-width: 960px; margin: 0 auto; padding: 16px; }
 .ticker-track span { font-size:.85rem; color:var(--mut); padding-right:28px; }
 .ticker-track b { color:var(--text); }
 @keyframes tick { from { transform: translateX(0);} to { transform: translateX(-50%);} }
-@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } html { scroll-behavior:auto; } }
+@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } .bar > span { transition: none; } html { scroll-behavior:auto; } }
 .card { background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--line); border-radius:16px; padding:16px; margin:14px 0; box-shadow:0 8px 32px rgba(0,0,0,.25); }
 .badge { display:inline-block; border-radius:999px; padding:3px 9px; font-size:.8rem; border:1px solid var(--line); }
 .badge.long { color:var(--yes); border-color:var(--yes); background:#0f2b1a; }
@@ -160,6 +160,11 @@ input[type=range] { width:100%; accent-color:var(--cyan); min-height:32px; }
       var tr = el('div','mkt');
       tr.appendChild(el('p','small','Board unavailable — scoring data failed to load.'));
       rowsEl.appendChild(tr);
+      if(updEl) updEl.textContent = 'offline';
+      return;
+    }
+    if(DEMO_MARKETS.length === 0){
+      rowsEl.appendChild(el('p','small','No demo markets today — check back tomorrow.'));
       if(updEl) updEl.textContent = 'offline';
       return;
     }
