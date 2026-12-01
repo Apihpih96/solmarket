@@ -1,10 +1,10 @@
 # SolMarket
 
-> Built on Solana — prediction markets that never close.
+> A read-only morning-market probability board; Solana integration is future work.
 
 A phone-first, read-only morning-market prediction board. Think: “Will ikan kembong be pricier tomorrow at Pasar Payang?” and “Will it rain in Terengganu before noon?” — shown as clear Yes/No probabilities with a plain-English reason.
 
-Built by Apih from Terengganu on an Android phone. Demo data only. No wallet. No trading. No betting. Independent project, built on Solana.
+Built by Apih from Terengganu on an Android phone. Demo data only. No wallet. No trading. No betting. Independent project for the Solana Foundation Perps and Prediction Markets hackathon; Solana integration is future work.
 
 ## Features
 
@@ -64,7 +64,7 @@ Full pm-AMM integration is future work; this prototype proves the board and the 
 
 ## Demo video script (<90s) — recorded demo v2 (65s, AI voiceover + captions, solmarket-demo-v2.mp4) — watch: https://youtu.be/7m1h9PeNKWM (Unlisted)
 
-1. (0–10s) “I’m Apih from Terengganu. I build on my phone. This is SolMarket — built on Solana.” Show board.
+1. (0–10s) “I’m Apih from Terengganu. I build on my phone. This is SolMarket — a read-only morning-market probability board.” Show board.
 2. (10–30s) Tap Refresh. “Six questions: fish, rain, crowd. Each shows Yes %, a lean, and confidence.”
 3. (30–55s) Open a card’s Breakdown and the % Lab. Drag sliders, hit Reset. “The math is one line: base + trend + weather + day + crowd. You can check it by hand. Capped 5–95.”
 4. (55–75s) Point at DEMO badge. “Everything here is demo data. No wallet, no bets. It’s for learning how markets read.”

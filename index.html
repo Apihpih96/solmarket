@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SolMarket — morning-market probabilities, demo only</title>
-<meta name="description" content="SolMarket: phone-first, read-only morning-market prediction board, built on Solana. Demo data; no trading.">
+<meta name="description" content="SolMarket: phone-first, read-only morning-market probability board. Demo data; no trading. Solana integration is future work.">
 <style>
 :root { color-scheme: dark; --bg:#0b1410; --bg2:#08110d; --card:#122019; --card2:#15281e; --line:#244133; --text:#eaf6ee; --mut:#9fc7ad; --yes:#2fbf71; --no:#f2604c; --warn:#ffb020; --accent:#9945ff; --cyan:#14f195; --focus:#8ab4ff; }
 * { box-sizing: border-box; }
@@ -64,7 +64,7 @@ input[type=range] { width:100%; accent-color:var(--cyan); min-height:32px; }
 </head>
 <body>
 <header class="hero">
-  <h1><span class="logo">SolMarket</span> <span class="solana">Built on Solana</span></h1>
+  <h1><span class="logo">SolMarket</span> <span class="solana">Read-only demo</span></h1>
   <p class="sub">Prediction markets that never close — a read-only morning-market Yes/No board for Terengganu. Fish, rain, crowds. Transparent demo math. No wallet. No bets.</p>
   <div class="pills">
     <span class="pill demo">DEMO DATA</span>
@@ -122,7 +122,7 @@ input[type=range] { width:100%; accent-color:var(--cyan); min-height:32px; }
 </main>
 <footer>
   <p class="foot"><strong>Disclaimer:</strong> Demo prototype. Illustrative probabilities only. Does not place orders, does not connect wallets, is not financial advice. Small markets can mislead — verify with real sources.</p>
-  <p class="foot">Prototype for Solana Foundation Perps and Prediction Markets hackathon (Dec 1–5, 2026). Scoring in <code>scoring.js</code>; tests in <code>scoring.test.js</code>. SolMarket is an independent project, built on Solana.</p>
+  <p class="foot">Prototype for Solana Foundation Perps and Prediction Markets hackathon (Dec 1–5, 2026). Scoring in <code>scoring.js</code>; tests in <code>scoring.test.js</code>. SolMarket is an independent read-only demo; Solana integration is future work.</p>
 </footer>
 <script src="scoring.js"></script>
 <script>

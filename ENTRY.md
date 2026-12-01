@@ -3,7 +3,7 @@ Solana Foundation Perps and Prediction Markets · Dec 1–5, 2026 · deadline De
 Submit on: https://hackathons.solana.com/hackathons/perps-and-prediction-markets
 
 - Title: SolMarket
-- Tagline: Built on Solana — prediction markets that never close.
+- Tagline: A read-only morning-market probability board; Solana integration is future work.
 - Team: Solo — Apih (builder, Terengganu, Malaysia). Built on Android phone.
 - Track: Main track ($100K). Predictor pm-AMM bounty: NOT entered — this is a read-only prototype; pm-AMM integration is stated future work, not claimed.
 - GitHub repo (public): https://github.com/Apihpih96/solmarket
